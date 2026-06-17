@@ -1,0 +1,17 @@
+{
+  "dependencies": {
+    "@capacitor/core": "^8.4.0",
+    "framer-motion": "^12.40.0",
+    "lucide-react": "^1.20.0",
+    "socket.io-client": "^4.8.3"
+  },
+  "devDependencies": {
+    "@capacitor/android": "^8.4.0",
+    "@capacitor/cli": "^8.4.0",
+    "@capacitor/ios": "^8.4.0",
+    "@types/socket.io-client": "^1.4.36",
+    "autoprefixer": "^10.5.0",
+    "postcss": "^8.5.15",
+    "tailwindcss": "^4.3.1"
+  }
+}
