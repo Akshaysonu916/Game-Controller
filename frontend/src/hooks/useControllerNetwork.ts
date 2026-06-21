@@ -18,6 +18,8 @@ export function useControllerNetwork() {
     const [connected, setConnected] = useState(false);
     const [paired, setPaired] = useState(false);
     const [error, setError] = useState('');
+    const [latency, setLatency] = useState<number>(0);
+    const [playerNumber, setPlayerNumber] = useState<number>(1);
 
     const stateRef = useRef<ControllerState>({
         buttons: { a: false, b: false, x: false, y: false, lb: false, rb: false, start: false, back: false, guide: false, l3: false, r3: false },
@@ -47,8 +49,9 @@ export function useControllerNetwork() {
             setPaired(false);
         });
 
-        s.on('paired_success', () => {
+        s.on('paired_success', (data: any) => {
             setPaired(true);
+            setPlayerNumber(data?.playerNumber || 1);
             setError('');
             startLoop(s);
         });
@@ -58,7 +61,15 @@ export function useControllerNetwork() {
             setPaired(false);
         });
 
+        const pingInterval = setInterval(() => {
+            const start = performance.now();
+            s.emit('ping', () => {
+                setLatency(Math.round(performance.now() - start));
+            });
+        }, 2000);
+
         return () => {
+            clearInterval(pingInterval);
             s.disconnect();
             if (rafRef.current) cancelAnimationFrame(rafRef.current);
         };
@@ -86,5 +97,5 @@ export function useControllerNetwork() {
         updater(stateRef.current);
     };
 
-    return { connected, paired, error, pair, updateState };
+    return { connected, paired, error, pair, updateState, socket, latency, playerNumber };
 }

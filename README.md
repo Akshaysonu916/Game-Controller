@@ -1,6 +1,13 @@
 # Virtual Game Controller System
 A cross-platform Virtual Xbox controller that turns your smartphone into a wireless PC Gamepad with haptics and zero-lag websockets.
 
+## Key Upgrades & Features
+- 🚀 **Multiplayer Ready:** Up to 4 players can connect simultaneously via a single pairing code.
+- 🎨 **Dynamic Theme Engine:** Switch between Xbox Green, PlayStation Blue, Nintendo Red, Neon, Amoled, and Cyberpunk styles instantly.
+- 📐 **Custom Layouts Engine:** Drag, drop, scale, and reorganize all buttons to your preference. Changes are saved locally.
+- 📳 **Native Haptics:** Feel every bump and button press with custom vibration intensity settings.
+- ⚡ **Real-time Latency Dashboard:** Monitor your exact framerate, ping, and connection state directly from the overlay.
+
 ## Folder Structure
 - `/frontend`: React/Vite PWA and Capacitor App
 - `/backend`: Node.js Express server to handle connections via Socket.IO

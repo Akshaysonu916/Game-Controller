@@ -7,15 +7,16 @@ import sys
 # Create socket instance
 sio = socketio.Client()
 
-# Initialize Virtual Gamepad
+# Initialize Virtual Gamepads for 4 players
+gamepads = {}
+print("Initializing Virtual Gamepads...")
 try:
-    gamepad = vg.VX360Gamepad()
-    print("Virtual Gamepad initialized successfully.")
+    for i in range(1, 5):
+        gamepads[i] = vg.VX360Gamepad()
+        print(f"Virtual Gamepad {i} initialized.")
 except Exception as e:
-    print(f"Failed to initialize virtual gamepad (ViGEmBus driver might not be installed): {e}")
+    print(f"Failed to initialize virtual gamepads (ViGEmBus driver might not be installed): {e}")
     sys.exit(1)
-
-connected_controller = False
 
 @sio.event
 def connect():
@@ -25,8 +26,9 @@ def connect():
 @sio.event
 def disconnect():
     print("Disconnected from backend server.")
-    gamepad.reset()
-    gamepad.update()
+    for p_num, gp in gamepads.items():
+        gp.reset()
+        gp.update()
 
 @sio.on('receiver_registered')
 def on_registered(data):
@@ -35,8 +37,6 @@ def on_registered(data):
     print(f" PAIRING CODE: {code}")
     print("==============================================\n")
     
-    # Generate and print QR code in console
-    # To help user quickly see it, we will print it to TTY
     try:
         qr = qrcode.QRCode(version=1, box_size=10, border=2)
         qr.add_data(code)
@@ -48,22 +48,26 @@ def on_registered(data):
     print("Enter this code in the Controller App.")
 
 @sio.on('controller_connected')
-def on_controller_connected(data=None):
-    global connected_controller
-    connected_controller = True
-    print("\n[SUCCESS] Controller Connected! Ready to receive state.\n")
+def on_controller_connected(data):
+    player_num = data.get('playerNumber', 1)
+    sid = data.get('id', 'Unknown')
+    print(f"\n[SUCCESS] Controller Connected! Player {player_num} (Socket: {sid})\n")
 
 @sio.on('controller_disconnected')
-def on_controller_disconnected(data=None):
-    global connected_controller
-    connected_controller = False
-    print("\n[WARNING] Controller disconnected. Waiting for reconnection...\n")
-    gamepad.reset()
-    gamepad.update()
+def on_controller_disconnected(data):
+    player_num = data.get('playerNumber', 1)
+    print(f"\n[WARNING] Player {player_num} disconnected. Resetting their controller.\n")
+    if player_num in gamepads:
+        gp = gamepads[player_num]
+        gp.reset()
+        gp.update()
 
 @sio.on('controller_state')
 def on_state(data):
-    if not connected_controller:
+    player_num = data.get('playerNumber', 1)
+    gamepad = gamepads.get(player_num)
+    
+    if not gamepad:
         return
         
     try:
@@ -102,7 +106,7 @@ def on_state(data):
         if btns.get('r3'): gamepad.press_button(button=vg.XUSB_BUTTON.XUSB_GAMEPAD_RIGHT_THUMB)
         else: gamepad.release_button(button=vg.XUSB_BUTTON.XUSB_GAMEPAD_RIGHT_THUMB)
 
-        # Triggers (0.0 to 1.0) -> (0 to 255 internal logic handles float to 255)
+        # Triggers (0.0 to 1.0)
         trigs = data.get('triggers', {})
         gamepad.left_trigger_float(value_float=float(trigs.get('lt', 0)))
         gamepad.right_trigger_float(value_float=float(trigs.get('rt', 0)))
@@ -122,7 +126,6 @@ def on_state(data):
         else: gamepad.release_button(button=vg.XUSB_BUTTON.XUSB_GAMEPAD_DPAD_RIGHT)
 
         # Analog Sticks (-1.0 to 1.0)
-        # Invert Y to match Gamepad standard (up is positive)
         ls = data.get('leftStick', {})
         gamepad.left_joystick_float(x_value_float=float(ls.get('x', 0)), y_value_float=float(-ls.get('y', 0)))
         

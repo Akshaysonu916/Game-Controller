@@ -24,8 +24,8 @@ export const DPad: React.FC<DPadProps> = ({ onChange }) => {
 
     const armStyle: React.CSSProperties = {
         position: 'absolute',
-        background: 'linear-gradient(145deg, #2e2e2e, #1a1a1a)',
-        border: '1px solid rgba(255,255,255,0.07)',
+        background: 'var(--stick-bg)',
+        border: '1px solid var(--btn-border)',
         display: 'flex',
         alignItems: 'center',
         justifyContent: 'center',

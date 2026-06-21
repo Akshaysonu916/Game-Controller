@@ -1,12 +1,96 @@
 @import "tailwindcss";
 
-@theme {
-  --color-xbox-green: #107C10;
-  --color-xbox-red: #E81123;
-  --color-xbox-blue: #0078D7;
-  --color-xbox-yellow: #FDB813;
-  --shadow-red-glow: 0 0 15px rgba(232, 17, 35, 0.4);
-  --shadow-controller-btn: inset 0 2px 4px rgba(255, 255, 255, 0.1), 0 4px 6px rgba(0, 0, 0, 0.9);
+:root,
+html[data-theme="xbox"] {
+  --bg-gradient: linear-gradient(135deg, #111 0%, #0a0a0a 50%, #111 100%);
+  --btn-bg: #3a3a3a;
+  --btn-border: rgba(255, 255, 255, 0.15);
+  --color-a: #107C10;
+  --color-b: #E81123;
+  --color-x: #0078D7;
+  --color-y: #FDB813;
+  --btn-shadow: inset 0 2px 4px rgba(255, 255, 255, 0.12), 0 4px 10px rgba(0, 0, 0, 0.8), 0 0 0 1px rgba(0, 0, 0, 0.5);
+  --stick-bg: linear-gradient(145deg, #1a1a1a, #2a2a2a);
+}
+
+html[data-theme="playstation"] {
+  --bg-gradient: linear-gradient(135deg, #0b1126 0%, #020617 100%);
+  --btn-bg: #1c274c;
+  --btn-border: rgba(100, 150, 255, 0.3);
+  --color-a: #2563eb;
+  /* Cross */
+  --color-b: #dc2626;
+  /* Circle */
+  --color-x: #eab308;
+  /* Triangle */
+  --color-y: #c084fc;
+  /* Square */
+  --btn-shadow: inset 0 2px 4px rgba(100, 150, 255, 0.2), 0 4px 15px rgba(0, 0, 0, 0.9), 0 0 0 1px rgba(0, 0, 50, 0.8);
+  --stick-bg: linear-gradient(145deg, #0f172a, #1e293b);
+}
+
+html[data-theme="nintendo"] {
+  --bg-gradient: linear-gradient(135deg, #2a0808 0%, #170000 100%);
+  --btn-bg: #4a0000;
+  --btn-border: rgba(255, 100, 100, 0.3);
+  --color-a: #dc2626;
+  /* B */
+  --color-b: #ea580c;
+  /* A */
+  --color-x: #eab308;
+  /* Y */
+  --color-y: #22c55e;
+  /* X */
+  --btn-shadow: inset 0 2px 4px rgba(255, 100, 100, 0.2), 0 4px 10px rgba(0, 0, 0, 0.9), 0 0 0 1px rgba(50, 0, 0, 0.8);
+  --stick-bg: linear-gradient(145deg, #3f0000, #5c0000);
+}
+
+html[data-theme="neon"] {
+  --bg-gradient: linear-gradient(135deg, #1f013d 0%, #000000 100%);
+  --btn-bg: #2d004a;
+  --btn-border: rgba(200, 0, 255, 0.5);
+  --color-a: #00ffff;
+  --color-b: #ff00ff;
+  --color-x: #00ff00;
+  --color-y: #ffff00;
+  --btn-shadow: inset 0 2px 4px rgba(255, 255, 255, 0.3), 0 0 20px rgba(200, 0, 255, 0.6), 0 0 0 1px rgba(255, 0, 255, 0.4);
+  --stick-bg: linear-gradient(145deg, #110022, #330055);
+}
+
+html[data-theme="cyberpunk"] {
+  --bg-gradient: linear-gradient(135deg, #181818 0%, #202020 100%);
+  --btn-bg: #fdf200;
+  --btn-border: #00ffb3;
+  --color-a: #202020;
+  --color-b: #ff003c;
+  --color-x: #00ffb3;
+  --color-y: #00d0ff;
+  --btn-shadow: 4px 4px 0 rgba(0, 255, 179, 0.5), inset 0 0 0 2px #000;
+  --stick-bg: #202020;
+}
+
+html[data-theme="amoled"] {
+  --bg-gradient: #000000;
+  --btn-bg: #000000;
+  --btn-border: #333333;
+  --color-a: #ffffff;
+  --color-b: #ffffff;
+  --color-x: #ffffff;
+  --color-y: #ffffff;
+  --btn-shadow: none;
+  --stick-bg: #000000;
+}
+
+html[data-theme="glass"] {
+  --bg-gradient: linear-gradient(135deg, #7F7FD5 0%, #86A8E7 50%, #91EAE4 100%);
+  --btn-bg: rgba(255, 255, 255, 0.1);
+  --btn-border: rgba(255, 255, 255, 0.4);
+  --color-a: #ffffff;
+  --color-b: #ffffff;
+  --color-x: #ffffff;
+  --color-y: #ffffff;
+  --btn-shadow: inset 0 0 20px rgba(255, 255, 255, 0.2), 0 4px 30px rgba(0, 0, 0, 0.1);
+  --stick-bg: rgba(255, 255, 255, 0.15);
 }
 
 *,

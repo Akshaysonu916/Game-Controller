@@ -1,13 +1,13 @@
-import { CapacitorConfig } from '@capacitor/cli';
+import type { CapacitorConfig } from '@capacitor/cli';
 
 const config: CapacitorConfig = {
-    appId: 'com.virtualcontroller.app',
-    appName: 'Virtual Controller',
+    appId: 'com.xvirtual.app',
+    appName: 'X-Virtual',
     webDir: 'dist',
-    bundledWebRuntime: false,
-    server: {
-        // Allows direct http access to dev server or local backend
-        cleartext: true
+    plugins: {
+        Haptics: {
+            // Haptic preferences can go here if using native haptic engine
+        }
     }
 };
 

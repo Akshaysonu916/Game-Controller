@@ -4,17 +4,21 @@ import { ActionButton } from './ActionButton';
 import { DPad } from './DPad';
 import { AnalogStick } from './AnalogStick';
 import { Trigger } from './Trigger';
+import { Dashboard } from './Dashboard';
+import { DraggableWrapper } from './DraggableWrapper';
+import { SettingsPage } from './SettingsPage';
 
 const XBOX_COLORS = {
-    a: '#107C10',
-    b: '#E81123',
-    x: '#0078D7',
-    y: '#FDB813',
+    a: 'var(--color-a)',
+    b: 'var(--color-b)',
+    x: 'var(--color-x)',
+    y: 'var(--color-y)',
 };
 
 export const ControllerLayout: React.FC = () => {
     const { connected, paired, error, pair, updateState } = useControllerNetwork();
     const [code, setCode] = useState('');
+    const [settingsOpen, setSettingsOpen] = useState(false);
 
     if (!paired) {
         return (
@@ -87,107 +91,121 @@ export const ControllerLayout: React.FC = () => {
     return (
         <div style={{
             width: '100vw', height: '100vh', overflow: 'hidden',
-            background: 'linear-gradient(135deg, #111 0%, #0a0a0a 50%, #111 100%)',
-            display: 'flex', flexDirection: 'column',
+            background: 'var(--bg-gradient)',
+            display: 'flex', flexDirection: 'column', position: 'relative',
             touchAction: 'none',
             userSelect: 'none',
             WebkitUserSelect: 'none',
         }}>
+            {settingsOpen && <SettingsPage onClose={() => setSettingsOpen(false)} />}
+
+            <Dashboard onOpenSettings={() => setSettingsOpen(true)} />
+
             {/* ===== TOP ROW: Triggers & Bumpers ===== */}
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-end', padding: '8px 24px 0', gap: 8 }}>
                 {/* Left triggers */}
-                <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 4 }}>
-                    <Trigger label="LT" onChange={trig('lt')} />
-                    <div
-                        style={{
-                            width: 88, height: 38, borderRadius: 999,
-                            background: 'linear-gradient(160deg, #2e2e2e, #1a1a1a)',
-                            border: '1px solid rgba(255,255,255,0.08)',
-                            boxShadow: '0 4px 10px rgba(0,0,0,0.7)',
-                            display: 'flex', alignItems: 'center', justifyContent: 'center',
-                            color: 'rgba(255,255,255,0.7)', fontWeight: 700, fontSize: 13,
-                            cursor: 'pointer', touchAction: 'none', userSelect: 'none',
-                        }}
-                        onPointerDown={(e) => { e.preventDefault(); if (navigator.vibrate) navigator.vibrate(12); btn('lb')(true); (e.currentTarget as Element).setPointerCapture(e.pointerId); }}
-                        onPointerUp={() => btn('lb')(false)}
-                        onPointerOut={() => btn('lb')(false)}
-                        onPointerCancel={() => btn('lb')(false)}
-                    >
-                        LB
+                <DraggableWrapper id="group_left_trig">
+                    <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 4 }}>
+                        <Trigger label="LT" onChange={trig('lt')} />
+                        <div
+                            style={{
+                                width: 88, height: 38, borderRadius: 999,
+                                background: 'linear-gradient(160deg, #2e2e2e, #1a1a1a)',
+                                border: '1px solid rgba(255,255,255,0.08)',
+                                boxShadow: '0 4px 10px rgba(0,0,0,0.7)',
+                                display: 'flex', alignItems: 'center', justifyContent: 'center',
+                                color: 'rgba(255,255,255,0.7)', fontWeight: 700, fontSize: 13,
+                                cursor: 'pointer', touchAction: 'none', userSelect: 'none',
+                            }}
+                            onPointerDown={(e) => { e.preventDefault(); if (navigator.vibrate) navigator.vibrate(12); btn('lb')(true); (e.currentTarget as Element).setPointerCapture(e.pointerId); }}
+                            onPointerUp={() => btn('lb')(false)}
+                            onPointerOut={() => btn('lb')(false)}
+                            onPointerCancel={() => btn('lb')(false)}
+                        >
+                            LB
+                        </div>
                     </div>
-                </div>
+                </DraggableWrapper>
 
                 {/* Center menu buttons */}
-                <div style={{ display: 'flex', alignItems: 'center', gap: 12, paddingTop: 4 }}>
-                    <ActionButton label="⧉" onPress={btn('back')} size="small" colorClass="#222" textColor="rgba(255,255,255,0.5)" />
-                    <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 4 }}>
-                        <ActionButton
-                            label="⊙"
-                            onPress={btn('guide')}
-                            size="large"
-                            colorClass="#0d3a10"
-                            textColor="#107C10"
-                            className=""
-                        />
-                        <span style={{ fontSize: 9, color: 'rgba(255,255,255,0.3)', letterSpacing: '0.05em' }}>GUIDE</span>
+                <DraggableWrapper id="group_menu">
+                    <div style={{ display: 'flex', alignItems: 'center', gap: 12, paddingTop: 4 }}>
+                        <ActionButton label="⧉" onPress={btn('back')} size="small" colorClass="#222" textColor="rgba(255,255,255,0.5)" />
+                        <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 4 }}>
+                            <ActionButton
+                                label="⊙"
+                                onPress={btn('guide')}
+                                size="large"
+                                colorClass="#0d3a10"
+                                textColor="#107C10"
+                                className=""
+                            />
+                            <span style={{ fontSize: 9, color: 'rgba(255,255,255,0.3)', letterSpacing: '0.05em' }}>GUIDE</span>
+                        </div>
+                        <ActionButton label="≡" onPress={btn('start')} size="small" colorClass="#222" textColor="rgba(255,255,255,0.5)" />
                     </div>
-                    <ActionButton label="≡" onPress={btn('start')} size="small" colorClass="#222" textColor="rgba(255,255,255,0.5)" />
-                </div>
+                </DraggableWrapper>
 
                 {/* Right triggers */}
-                <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 4 }}>
-                    <Trigger label="RT" onChange={trig('rt')} />
-                    <div
-                        style={{
-                            width: 88, height: 38, borderRadius: 999,
-                            background: 'linear-gradient(160deg, #2e2e2e, #1a1a1a)',
-                            border: '1px solid rgba(255,255,255,0.08)',
-                            boxShadow: '0 4px 10px rgba(0,0,0,0.7)',
-                            display: 'flex', alignItems: 'center', justifyContent: 'center',
-                            color: 'rgba(255,255,255,0.7)', fontWeight: 700, fontSize: 13,
-                            cursor: 'pointer', touchAction: 'none', userSelect: 'none',
-                        }}
-                        onPointerDown={(e) => { e.preventDefault(); if (navigator.vibrate) navigator.vibrate(12); btn('rb')(true); (e.currentTarget as Element).setPointerCapture(e.pointerId); }}
-                        onPointerUp={() => btn('rb')(false)}
-                        onPointerOut={() => btn('rb')(false)}
-                        onPointerCancel={() => btn('rb')(false)}
-                    >
-                        RB
+                <DraggableWrapper id="group_right_trig">
+                    <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 4 }}>
+                        <Trigger label="RT" onChange={trig('rt')} />
+                        <div
+                            style={{
+                                width: 88, height: 38, borderRadius: 999,
+                                background: 'linear-gradient(160deg, #2e2e2e, #1a1a1a)',
+                                border: '1px solid rgba(255,255,255,0.08)',
+                                boxShadow: '0 4px 10px rgba(0,0,0,0.7)',
+                                display: 'flex', alignItems: 'center', justifyContent: 'center',
+                                color: 'rgba(255,255,255,0.7)', fontWeight: 700, fontSize: 13,
+                                cursor: 'pointer', touchAction: 'none', userSelect: 'none',
+                            }}
+                            onPointerDown={(e) => { e.preventDefault(); if (navigator.vibrate) navigator.vibrate(12); btn('rb')(true); (e.currentTarget as Element).setPointerCapture(e.pointerId); }}
+                            onPointerUp={() => btn('rb')(false)}
+                            onPointerOut={() => btn('rb')(false)}
+                            onPointerCancel={() => btn('rb')(false)}
+                        >
+                            RB
+                        </div>
                     </div>
-                </div>
+                </DraggableWrapper>
             </div>
 
             {/* ===== MAIN BODY ===== */}
             <div style={{ flex: 1, display: 'flex', alignItems: 'center', justifyContent: 'space-between', padding: '8px 24px 16px' }}>
                 {/* Left side: Left stick + DPad */}
                 <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 20 }}>
-                    <AnalogStick onChange={stick('leftStick')} onButtonPress={btn('l3')} />
-                    <DPad onChange={dpad} />
+                    <DraggableWrapper id="stick_left"><AnalogStick onChange={stick('leftStick')} onButtonPress={btn('l3')} /></DraggableWrapper>
+                    <DraggableWrapper id="dpad"><DPad onChange={dpad} /></DraggableWrapper>
                 </div>
 
                 {/* Right side: ABXY + Right stick */}
                 <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 20 }}>
                     {/* ABXY cluster */}
-                    <div style={{ position: 'relative', width: 144, height: 144 }}>
-                        {/* Y - top */}
-                        <div style={{ position: 'absolute', top: 0, left: '50%', transform: 'translateX(-50%)' }}>
-                            <ActionButton label="Y" onPress={btn('y')} colorClass="#3d3000" textColor={XBOX_COLORS.y} />
+                    <DraggableWrapper id="group_abxy">
+                        <div style={{ position: 'relative', width: 144, height: 144 }}>
+                            {/* Y - top */}
+                            <div style={{ position: 'absolute', top: 0, left: '50%', transform: 'translateX(-50%)' }}>
+                                <ActionButton label="Y" onPress={btn('y')} colorClass="#3d3000" textColor={XBOX_COLORS.y} />
+                            </div>
+                            {/* A - bottom */}
+                            <div style={{ position: 'absolute', bottom: 0, left: '50%', transform: 'translateX(-50%)' }}>
+                                <ActionButton label="A" onPress={btn('a')} colorClass="#0a2a0a" textColor={XBOX_COLORS.a} />
+                            </div>
+                            {/* X - left */}
+                            <div style={{ position: 'absolute', left: 0, top: '50%', transform: 'translateY(-50%)' }}>
+                                <ActionButton label="X" onPress={btn('x')} colorClass="#001830" textColor={XBOX_COLORS.x} />
+                            </div>
+                            {/* B - right */}
+                            <div style={{ position: 'absolute', right: 0, top: '50%', transform: 'translateY(-50%)' }}>
+                                <ActionButton label="B" onPress={btn('b')} colorClass="#2a0005" textColor={XBOX_COLORS.b} />
+                            </div>
                         </div>
-                        {/* A - bottom */}
-                        <div style={{ position: 'absolute', bottom: 0, left: '50%', transform: 'translateX(-50%)' }}>
-                            <ActionButton label="A" onPress={btn('a')} colorClass="#0a2a0a" textColor={XBOX_COLORS.a} />
-                        </div>
-                        {/* X - left */}
-                        <div style={{ position: 'absolute', left: 0, top: '50%', transform: 'translateY(-50%)' }}>
-                            <ActionButton label="X" onPress={btn('x')} colorClass="#001830" textColor={XBOX_COLORS.x} />
-                        </div>
-                        {/* B - right */}
-                        <div style={{ position: 'absolute', right: 0, top: '50%', transform: 'translateY(-50%)' }}>
-                            <ActionButton label="B" onPress={btn('b')} colorClass="#2a0005" textColor={XBOX_COLORS.b} />
-                        </div>
-                    </div>
+                    </DraggableWrapper>
 
-                    <AnalogStick onChange={stick('rightStick')} onButtonPress={btn('r3')} />
+                    <DraggableWrapper id="stick_right">
+                        <AnalogStick onChange={stick('rightStick')} onButtonPress={btn('r3')} />
+                    </DraggableWrapper>
                 </div>
             </div>
         </div>
